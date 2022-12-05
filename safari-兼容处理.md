@@ -31,3 +31,16 @@ React.useEffect(() => {
 
 ![image](https://user-images.githubusercontent.com/11046969/205538119-5f9e452a-8eb9-4a25-9bed-04bcb910c5cd.png)
 
+3. unselectable 不支持
+
+原：
+
+```js
+document.body.setAttribute("unselectable", "on");
+```
+
+修正在 html 节点处理（避免兼容性，直接用class）：
+
+```js
+document.documentElement.classList.add("PE-Resize-no-select");
+```
